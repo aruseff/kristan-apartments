@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="meta.title">Апартаменти Кристан Елените | Апартаменти до плажа край Свети Влас</title>
-  <meta name="description" data-i18n-content="Апартаменти Кристан в Елените, до Свети Влас и Несебър: 10 уютни, ремонтирани студия и апартамента на крачки от плаж Козлука. Безплатен паркинг, Wi‑Fi, морска гледка. Резервирайте директно." content="Апартаменти Кристан в Елените, до Свети Влас и Несебър: 10 уютни, ремонтирани студия и апартамента на крачки от плаж Козлука. Безплатен паркинг, Wi‑Fi, морска гледка. Резервирайте директно.">
+  <meta name="description" data-i18n-content="meta.desc" content="Апартаменти Кристан в Елените, до Свети Влас и Несебър: 10 уютни студия и апартамента на 150 м от плаж Козлука. Безплатен паркинг, Wi‑Fi, морска гледка. Вижте цените и резервирайте директно по телефон или имейл.">
   <link rel="canonical" href="https://kristan-apartments.com/bg/">
   <link rel="alternate" hreflang="en" href="https://kristan-apartments.com/">
   <link rel="alternate" hreflang="bg" href="https://kristan-apartments.com/bg/">
+  <link rel="alternate" hreflang="ru" href="https://kristan-apartments.com/ru/">
   <link rel="alternate" hreflang="x-default" href="https://kristan-apartments.com/">
   <meta name="theme-color" content="#143d42">
 
@@ -16,8 +17,8 @@
   <meta property="og:site_name" content="Kristan Apartments">
   <meta property="og:locale" content="bg_BG">
   <meta property="og:url" content="https://kristan-apartments.com/bg/">
-  <meta property="og:title" data-i18n-content="Апартаменти Кристан · Елените, до Свети Влас" content="Апартаменти Кристан · Елените, до Свети Влас">
-  <meta property="og:description" data-i18n-content="Уютни, модерни апартаменти на крачки от плажа в Елените, с безплатен частен паркинг." content="Уютни, модерни апартаменти на крачки от плажа в Елените, с безплатен частен паркинг.">
+  <meta property="og:title" data-i18n-content="meta.ogTitle" content="Апартаменти Кристан · Елените, до Свети Влас">
+  <meta property="og:description" data-i18n-content="meta.ogDesc" content="Уютни, модерни апартаменти на 150 м от плажа в Елените, с безплатен частен паркинг.">
   <meta property="og:image" content="https://kristan-apartments.com/img/hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -32,15 +33,15 @@
     "@type": "LodgingBusiness",
     "@id": "https://kristan-apartments.com/#lodging",
     "name": "Kristan Apartments",
-    "alternateName": "Апартаменти Кристан",
-    "description": "Ten cozy, renovated studios and apartments steps from Kozluka Beach in Elenite, near Sveti Vlas, with free private parking.",
+    "alternateName": ["Апартаменти Кристан", "Апартаменты Кристан"],
+    "description": "Ten cozy studios and apartments 150 m from Kozluka Beach in Elenite, near Sveti Vlas, with free private parking.",
     "url": "https://kristan-apartments.com/",
     "logo": "https://kristan-apartments.com/img/logo-dark.png",
     "image": [
       "https://kristan-apartments.com/img/hero.jpg",
       "https://kristan-apartments.com/img/sea-view.jpg",
       "https://kristan-apartments.com/img/studio.jpg",
-      "https://kristan-apartments.com/img/gallery-1.jpg"
+      "https://kristan-apartments.com/img/gallery/05.jpg"
     ],
     "telephone": "+359898559958",
     "email": "kristan.apartments@gmail.com",
@@ -63,9 +64,10 @@
       {"@type": "LocationFeatureSpecification", "name": "Free Wi-Fi", "value": true},
       {"@type": "LocationFeatureSpecification", "name": "Air conditioning", "value": true},
       {"@type": "LocationFeatureSpecification", "name": "Kitchenette", "value": true},
-      {"@type": "LocationFeatureSpecification", "name": "Balcony or terrace", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "Private terrace", "value": true},
       {"@type": "LocationFeatureSpecification", "name": "Beach access", "value": true},
       {"@type": "LocationFeatureSpecification", "name": "Elevator", "value": true},
+      {"@type": "LocationFeatureSpecification", "name": "Fast food and supermarket in the building", "value": true},
       {"@type": "LocationFeatureSpecification", "name": "Swimming pool", "value": false}
     ],
     "contactPoint": {"@type": "ContactPoint", "telephone": "+359898559958", "email": "kristan.apartments@gmail.com", "contactType": "reservations", "availableLanguage": ["bg", "en", "ru"]},
@@ -76,7 +78,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=20261126s">
 </head>
 <body>
 
@@ -89,18 +91,22 @@
     </a>
     <nav class="nav__links" id="navLinks" aria-label="Main">
       <a href="#about" data-i18n="nav.about">За нас</a>
-      <a href="#apartments" data-i18n="nav.apartments">Апартаменти</a>
-      <a href="#amenities" data-i18n="nav.amenities">Удобства</a>
+      <a href="#prices" data-i18n="nav.prices">Цени</a>
+      <a href="#food" data-i18n="nav.food">Меню</a>
+      <a href="#trails" data-i18n="nav.trails">Еко пътеки</a>
       <a href="#gallery" data-i18n="nav.gallery">Галерия</a>
       <a href="#location" data-i18n="nav.location">Локация</a>
       <a href="#contact" data-i18n="nav.contact">Контакт</a>
     </nav>
     <div class="nav__actions">
+      <a class="nav__icon" href="tel:+359898559958" aria-label="Call +359 898 55 99 58" title="+359 898 55 99 58"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+      <a class="nav__icon" href="mailto:kristan.apartments@gmail.com" aria-label="E-mail kristan.apartments@gmail.com" title="kristan.apartments@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
       <div class="lang" role="group" aria-label="Language">
         <a href="../" hreflang="en" lang="en">EN</a>
         <a href="./" hreflang="bg" lang="bg" class="is-active" aria-current="true">BG</a>
+        <a href="../ru/" hreflang="ru" lang="ru">RU</a>
       </div>
-      <a href="#book" class="btn btn--small" data-i18n="nav.book">Резервирай</a>
+      <a href="#prices" class="btn btn--small" data-i18n="nav.book">Резервирай</a>
       <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
     </div>
   </div>
@@ -110,37 +116,16 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <div class="hero__bg ph ph--sea"><img src="../img/hero.jpg" alt="Сградата на апартаменти Кристан в Елените с безплатен паркинг отпред" data-i18n-alt="Сградата на апартаменти Кристан в Елените с безплатен паркинг отпред" width="1020" height="768" fetchpriority="high"></div>
+  <div class="hero__bg ph ph--sea"><img src="../img/hero.jpg" alt="Сградата на апартаменти Кристан в Елените с безплатен паркинг отпред" data-i18n-alt="alt.hero" width="1020" height="768" fetchpriority="high"></div>
   <div class="hero__shade"></div>
   <div class="container hero__content">
     <p class="eyebrow eyebrow--light" data-i18n="hero.eyebrow">Елените · Свети Влас · Несебър</p>
-    <h1 data-i18n="hero.title">Вашият дом край морето,<br><em>на крачки от плажа</em></h1>
+    <h1 data-i18n="hero.title">Вашият дом край морето,<br><em>на 150 м от плажа</em></h1>
     <p class="hero__lead" data-i18n="hero.lead">Десет уютни, модерни апартамента в тих ъгъл на Елените — там, където Балканът среща Черно море.</p>
-
-    <form class="booking" id="book" autocomplete="off">
-      <label class="booking__field">
-        <span data-i18n="book.in">Настаняване</span>
-        <input type="date" id="checkin" required>
-      </label>
-      <label class="booking__field">
-        <span data-i18n="book.out">Напускане</span>
-        <input type="date" id="checkout" required>
-      </label>
-      <label class="booking__field booking__field--sm">
-        <span data-i18n="book.adults">Възрастни</span>
-        <select id="adults">
-          <option>1</option><option selected>2</option><option>3</option><option>4</option>
-        </select>
-      </label>
-      <label class="booking__field booking__field--sm">
-        <span data-i18n="book.kids">Деца</span>
-        <select id="children">
-          <option selected>0</option><option>1</option><option>2</option><option>3</option>
-        </select>
-      </label>
-      <button type="submit" class="btn btn--accent" data-i18n="book.cta">Провери наличност</button>
-      <p class="booking__note" id="nightsNote" aria-live="polite"></p>
-    </form>
+    <div class="hero__actions">
+      <a href="#prices" class="btn btn--accent btn--lg" data-i18n="hero.prices">Вижте цените</a>
+      <a href="tel:+359898559958" class="btn btn--glass btn--lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>+359 898 55 99 58</span></a>
+    </div>
   </div>
   <a href="#about" class="hero__scroll" aria-label="Scroll down"><span></span></a>
 </section>
@@ -150,146 +135,280 @@
   <div class="container about">
     <div class="about__text reveal">
       <p class="eyebrow" data-i18n="about.eyebrow">Добре дошли в Кристан</p>
-      <h2 data-i18n="about.title">Достатъчно малко, за да е лично. Достатъчно удобно, за да е като у дома</h2>
-      <p data-i18n="about.p1">Кристан е бутикова сграда с едва десет апартамента в Елените, в тихата северна част на залива на Свети Влас. Събудете се с морски въздух, слезте няколко крачки до плажа Козлука и се върнете в светъл, наскоро ремонтиран апартамент с всичко нужно за спокойна почивка.</p>
-      <p data-i18n="about.p2">Всеки апартамент има собствен кухненски бокс, самостоятелна баня и тераса или балкон — някои с гледка директно към морето. Паркингът е безплатен и на място, така че пристигате, разтоварвате и забравяте за колата.</p>
+      <h2 data-i18n="about.title">Уютни апартаменти, в които ще се чувствате като у дома</h2>
+      <p data-i18n="about.p1">Кристан е малка сграда с едва десет апартамента в Елените, в тихата северна част на залива на Свети Влас. Събудете се с морски въздух, разходете се 150 м до плаж Козлука и се върнете в светъл, наскоро ремонтиран апартамент с всичко нужно за спокойна почивка.</p>
       <ul class="stats">
         <li><strong>10</strong><span data-i18n="about.s1">апартамента</span></li>
-        <li><strong data-i18n="about.s2v">Крачки</strong><span data-i18n="about.s2">до плаж Козлука</span></li>
+        <li><strong data-i18n="about.s2v">150 м</strong><span data-i18n="about.s2">до плаж Козлука</span></li>
         <li><strong>P</strong><span data-i18n="about.s3">безплатен частен паркинг</span></li>
       </ul>
     </div>
     <div class="about__media reveal">
-      <div class="ph ph--sand about__img1"><img src="../img/about-1.jpg" alt="Светла дневна с диван и трапезна маса" data-i18n-alt="Светла дневна с диван и трапезна маса" width="1020" height="768" loading="lazy" decoding="async"></div>
-      <div class="ph ph--sea about__img2"><img src="../img/about-2.jpg" alt="Спалня с двойно легло и врата към балкона" data-i18n-alt="Спалня с двойно легло и врата към балкона" width="1020" height="768" loading="lazy" decoding="async"></div>
+      <div class="ph ph--sand about__img1"><img src="../img/about-1.jpg" alt="Светла дневна с диван и трапезна маса" data-i18n-alt="alt.about1" width="1020" height="768" loading="lazy" decoding="async"></div>
+      <div class="ph ph--sea about__img2"><img src="../img/about-2.jpg" alt="Спалня с двойно легло и врата към терасата" data-i18n-alt="alt.about2" width="1020" height="768" loading="lazy" decoding="async"></div>
       <div class="about__badge">
         <span class="about__badge-num">10<small>/10</small></span>
         <span data-i18n="about.badge">Оценка от гости</span>
       </div>
     </div>
   </div>
-</section>
 
-<!-- ============ HIGHLIGHTS STRIP ============ -->
-<section class="strip">
-  <div class="container strip__inner">
-    <div class="strip__item"><svg viewBox="0 0 24 24"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 14c2 0 2-1.5 4-1.5S8 14 10 14s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="17" cy="6" r="2.5"/></svg><span data-i18n="strip.beach">Плажът е на крачки</span></div>
-    <div class="strip__item"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg><span data-i18n="strip.parking">Безплатен частен паркинг</span></div>
-    <div class="strip__item"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg><span data-i18n="strip.wifi">Безплатен Wi‑Fi</span></div>
-    <div class="strip__item"><svg viewBox="0 0 24 24"><path d="M12 2v20M4 6l16 12M20 6 4 18"/></svg><span data-i18n="strip.ac">Климатик</span></div>
-    <div class="strip__item"><svg viewBox="0 0 24 24"><path d="M4 11h16v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM20 12h1.5a1.5 1.5 0 0 1 0 3H20M8 7c0-1 1-1 1-2s-1-1-1-2M12 7c0-1 1-1 1-2s-1-1-1-2"/></svg><span data-i18n="strip.kitchen">Собствен кухненски бокс</span></div>
-  </div>
-</section>
-
-<!-- ============ APARTMENTS ============ -->
-<section class="section section--tint" id="apartments">
-  <div class="container">
-    <div class="section__head reveal">
-      <p class="eyebrow" data-i18n="apt.eyebrow">Отседнете при нас</p>
-      <h2 data-i18n="apt.title">Студия и апартаменти</h2>
-      <p data-i18n="apt.lead">Светли, ремонтирани пространства с паркет, шумоизолация и собствено място на открито. Изберете това, което пасва на вашето пътуване.</p>
-    </div>
-
-    <div class="apts">
-      <article class="apt reveal">
-        <div class="apt__img ph ph--sand"><img src="../img/studio.jpg" alt="Стандартно студио с двойно легло и кухненски бокс" data-i18n-alt="Стандартно студио с двойно легло и кухненски бокс" width="1020" height="768" loading="lazy" decoding="async"></div>
-        <div class="apt__body">
-          <div class="apt__meta"><span>40–52 m²</span><span data-i18n="apt.up2">До 2 гости</span></div>
-          <h3 data-i18n="apt.studio">Стандартно студио</h3>
-          <p data-i18n="apt.studioD">Студио с удобно двойно легло, кухненски бокс и балкон. Някои от студията гледат към морето.</p>
-          <ul class="chips">
-            <li data-i18n="chip.kitchenette">Кухненски бокс</li><li data-i18n="chip.balcony">Балкон</li><li data-i18n="chip.seaopt">Опция с морска гледка</li>
-          </ul>
-          <a href="#book" class="link-arrow" data-i18n="apt.check">Провери наличност</a>
-        </div>
-      </article>
-
-      <article class="apt reveal">
-        <div class="apt__img ph ph--olive"><img src="../img/triple.jpg" alt="Тройно студио с легла и кухненски бокс" data-i18n-alt="Тройно студио с легла и кухненски бокс" width="1020" height="768" loading="lazy" decoding="async"></div>
-        <div class="apt__body">
-          <div class="apt__meta"><span>50 m²</span><span data-i18n="apt.up3">До 3 гости</span></div>
-          <h3 data-i18n="apt.triple">Тройно студио с тераса</h3>
-          <p data-i18n="apt.tripleD">Място за трима, с пълно оборудвана кухня, климатик и собствена тераса за дълги закуски навън.</p>
-          <ul class="chips">
-            <li data-i18n="chip.kitchen">Пълна кухня</li><li data-i18n="chip.terrace">Собствена тераса</li><li data-i18n="chip.ac">Климатик</li>
-          </ul>
-          <a href="#book" class="link-arrow" data-i18n="apt.check">Провери наличност</a>
-        </div>
-      </article>
-
-      <article class="apt reveal">
-        <div class="apt__img ph ph--clay"><img src="../img/one-bedroom.jpg" alt="Дневна на апартамента с една спалня" data-i18n-alt="Дневна на апартамента с една спалня" width="1020" height="768" loading="lazy" decoding="async"></div>
-        <div class="apt__body">
-          <div class="apt__meta"><span>55–63 m²</span><span data-i18n="apt.up4">До 4 гости</span></div>
-          <h3 data-i18n="apt.one">Апартамент с една спалня</h3>
-          <p data-i18n="apt.oneD">Отделна спалня плюс дневна с разтегателен диван — идеален за семейства или приятели, които обичат простор.</p>
-          <ul class="chips">
-            <li data-i18n="chip.bedroom">Отделна спалня</li><li data-i18n="chip.sofa">Разтегателен диван</li><li data-i18n="chip.terrace">Собствена тераса</li>
-          </ul>
-          <a href="#book" class="link-arrow" data-i18n="apt.check">Провери наличност</a>
-        </div>
-      </article>
-
-      <article class="apt apt--featured reveal">
-        <div class="apt__img ph ph--sea"><img src="../img/sea-view.jpg" alt="Гледка от балкона към плаж Козлука и Черно море" data-i18n-alt="Гледка от балкона към плаж Козлука и Черно море" width="1020" height="768" loading="lazy" decoding="async">
-          <span class="apt__tag" data-i18n="apt.fav">Любим на гостите</span>
-        </div>
-        <div class="apt__body">
-          <div class="apt__meta"><span>62 m²</span><span data-i18n="apt.up4">До 4 гости</span></div>
-          <h3 data-i18n="apt.sea">Апартамент с една спалня и гледка към морето</h3>
-          <p data-i18n="apt.seaD">Най-търсеният ни апартамент: отделна спалня, просторна дневна и балкон с изглед към Черно море.</p>
-          <ul class="chips">
-            <li data-i18n="chip.sea">Морска гледка</li><li data-i18n="chip.bedroom">Отделна спалня</li><li data-i18n="chip.kitchenette">Кухненски бокс</li>
-          </ul>
-          <a href="#book" class="link-arrow" data-i18n="apt.check">Провери наличност</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ AMENITIES ============ -->
-<section class="section" id="amenities">
-  <div class="container">
-    <div class="section__head reveal">
-      <p class="eyebrow" data-i18n="am.eyebrow">Комфорт без грижи</p>
-      <h2 data-i18n="am.title">Всичко необходимо, нищо излишно</h2>
-    </div>
-
-    <div class="parking reveal">
-      <div class="parking__icon">P</div>
-      <div>
-        <h3 data-i18n="am.parkT">Безплатен частен паркинг на място</h3>
-        <p data-i18n="am.parkD">Без търсене на място в сезона — паркирайте точно до сградата, безплатно, през целия престой. Не е нужна резервация.</p>
-      </div>
-    </div>
-
+  <div class="container about__amenities" id="amenities">
     <div class="amenities reveal">
       <div class="amenity"><h4 data-i18n="am.a1">Във всеки апартамент</h4><ul>
         <li data-i18n="am.a1.1">Климатик и отопление</li>
         <li data-i18n="am.a1.2">Кухненски бокс с хладилник и кана</li>
-        <li data-i18n="am.a1.3">Самостоятелна баня с халати</li>
-        <li data-i18n="am.a1.4">Тераса или балкон</li>
-        <li data-i18n="am.a1.5">Шумоизолация и паркет</li>
-        <li data-i18n="am.a1.6">Трапезна зона</li>
+        <li data-i18n="am.a1.3">Самостоятелна баня</li>
+        <li data-i18n="am.a1.4">Тераса</li>
+        <li data-i18n="am.a2.1">Безплатен Wi‑Fi навсякъде</li>
       </ul></div>
       <div class="amenity"><h4 data-i18n="am.a2">Сграда и услуги</h4><ul>
-        <li data-i18n="am.a2.1">Безплатен Wi‑Fi навсякъде</li>
+        <li data-i18n="am.a2.0">Безплатен частен паркинг на място</li>
         <li data-i18n="am.a2.2">Асансьор</li>
         <li data-i18n="am.a2.3">Съхранение на багаж</li>
-        <li data-i18n="am.a2.4">Експресно настаняване / напускане</li>
-        <li data-i18n="am.a2.5">Обща тераса с градински мебели</li>
         <li data-i18n="am.a2.6">Трансфер от летището (при заявка)</li>
+        <li data-i18n="am.a3.5">Бързо хранене и супермаркет в сградата</li>
       </ul></div>
       <div class="amenity"><h4 data-i18n="am.a3">Спокойствие</h4><ul>
-        <li data-i18n="am.a3.1">24-часова охрана и видеонаблюдение</li>
+        <li data-i18n="am.a3.1">Видеонаблюдение</li>
         <li data-i18n="am.a3.2">Апартаменти за непушачи</li>
         <li data-i18n="am.a3.3">Подходящо за семейства, деца на всякаква възраст</li>
         <li data-i18n="am.a3.4">Сейф</li>
-        <li data-i18n="am.a3.5">Ресторант и минимаркет наблизо</li>
-        <li data-i18n="am.a3.6">Говорим български, английски и руски</li>
       </ul></div>
     </div>
+  </div>
+</section>
+
+<!-- ============ PRICES ============
+     The prices themselves are NOT here — they are read from prices.txt -->
+<section class="section section--tint" id="prices">
+  <div class="container">
+    <div class="section__head reveal">
+      <p class="eyebrow" data-i18n="price.eyebrow">Отседнете при нас</p>
+      <h2 data-i18n="price.title">Цени</h2>
+      <p data-i18n="price.lead">Изберете това, което пасва на вашето пътуване.</p>
+    </div>
+
+    <div class="promo reveal" aria-labelledby="promoTitle">
+      <div class="promo__label" id="promoTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.3"/><circle cx="17" cy="17" r="2.3"/></svg><span data-i18n="promo.label">Ранно записване</span></div>
+      <div class="promo__deals">
+        <div class="promo__deal">
+          <b class="promo__pct">−15%</b>
+          <p data-i18n="promo.d1">намаление за <strong>100% предплата</strong> до края на февруари</p>
+        </div>
+        <div class="promo__deal">
+          <b class="promo__pct">−10%</b>
+          <p data-i18n="promo.d2">намаление за <strong>50% предплата</strong> до края на март</p>
+        </div>
+      </div>
+      <p class="promo__note" data-i18n="promo.note">Запазваме си правото да прекратим промоциите и намаленията по-рано от 31.03., след изчерпване на предвидените за продажба помещения.</p>
+    </div>
+
+    <div class="apts">
+      <article class="apt reveal">
+        <div class="apt__img ph ph--sand"><img src="../img/studio.jpg" alt="Студио за двама с двойно легло и кухненски бокс" data-i18n-alt="alt.studio" width="1020" height="768" loading="lazy" decoding="async">
+        </div>
+        <div class="apt__body">
+          <div class="apt__head">
+            <div class="apt__meta"><span data-i18n="apt.up2">До 2 гости</span></div>
+            <a href="tel:+359898559958" class="btn btn--accent apt__book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i18n="apt.book">Резервирай</span></a>
+          </div>
+          <h3 data-i18n="price.studio2.name">Студио 2</h3>
+          <p data-i18n="apt.s2D">Уютно студио с удобно двойно легло, кухненски бокс и собствена тераса — точно за двама.</p>
+          <ul class="chips"><li data-i18n="chip.kitchenette">Кухненски бокс</li><li data-i18n="chip.terrace">Собствена тераса</li><li data-i18n="chip.ac">Климатик</li></ul>
+          <div class="price-list" data-type="studio2" aria-live="polite">
+            <p class="price-list__msg" data-i18n="price.loading">Цените се зареждат…</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="apt reveal">
+        <div class="apt__img ph ph--olive"><img src="../img/triple.jpg" alt="Студио за трима с легла и кухненски бокс" data-i18n-alt="alt.triple" width="1020" height="768" loading="lazy" decoding="async">
+        </div>
+        <div class="apt__body">
+          <div class="apt__head">
+            <div class="apt__meta"><span data-i18n="apt.up3">До 3 гости</span></div>
+            <a href="tel:+359898559958" class="btn btn--accent apt__book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i18n="apt.book">Резервирай</span></a>
+          </div>
+          <h3 data-i18n="price.studio21.name">Студио 2+1</h3>
+          <p data-i18n="apt.s21D">Място за трима, кухненски бокс, климатик и собствена тераса за дълги закуски навън.</p>
+          <ul class="chips"><li data-i18n="chip.kitchenette">Кухненски бокс</li><li data-i18n="chip.terrace">Собствена тераса</li><li data-i18n="chip.ac">Климатик</li></ul>
+          <div class="price-list" data-type="studio21" aria-live="polite">
+            <p class="price-list__msg" data-i18n="price.loading">Цените се зареждат…</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="apt reveal">
+        <div class="apt__img ph ph--clay"><img src="../img/one-bedroom.jpg" alt="Просторно студио за четирима с диван и маса" data-i18n-alt="alt.one" width="1020" height="768" loading="lazy" decoding="async">
+        </div>
+        <div class="apt__body">
+          <div class="apt__head">
+            <div class="apt__meta"><span data-i18n="apt.up4">До 4 гости</span></div>
+            <a href="tel:+359898559958" class="btn btn--accent apt__book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i18n="apt.book">Резервирай</span></a>
+          </div>
+          <h3 data-i18n="price.studio22.name">Студио 2+2</h3>
+          <p data-i18n="apt.s22D">Място за четирима — чудесно за семейства с деца или приятели, с кухненски бокс, климатик и собствена тераса.</p>
+          <ul class="chips"><li data-i18n="chip.family">За семейства</li><li data-i18n="chip.kitchenette">Кухненски бокс</li><li data-i18n="chip.terrace">Собствена тераса</li></ul>
+          <div class="price-list" data-type="studio22" aria-live="polite">
+            <p class="price-list__msg" data-i18n="price.loading">Цените се зареждат…</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="apt reveal">
+        <div class="apt__img ph ph--sea"><img src="../img/sea-view.jpg" alt="Гледка от терасата към плаж Козлука и Черно море" data-i18n-alt="alt.sea" width="1020" height="768" loading="lazy" decoding="async">
+          <span class="apt__tag" data-i18n="apt.fav">Любим на гостите</span>
+        </div>
+        <div class="apt__body">
+          <div class="apt__head">
+            <div class="apt__meta"><span data-i18n="apt.up4">До 4 гости</span></div>
+            <a href="tel:+359898559958" class="btn btn--accent apt__book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i18n="apt.book">Резервирай</span></a>
+          </div>
+          <h3 data-i18n="price.sea22.name">Апартамент с морска гледка 2+2</h3>
+          <p data-i18n="apt.seaD">Най-търсеният ни апартамент: място за четирима и тераса с изглед към Черно море.</p>
+          <ul class="chips"><li data-i18n="chip.sea">Морска гледка</li><li data-i18n="chip.terrace">Собствена тераса</li><li data-i18n="chip.kitchenette">Кухненски бокс</li></ul>
+          <div class="price-list" data-type="sea22" aria-live="polite">
+            <p class="price-list__msg" data-i18n="price.loading">Цените се зареждат…</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="price-cta reveal">
+      <div>
+        <h3 data-i18n="price.ctaT">Свържете се с нас</h3>
+        <p class="price-cta__note" id="priceNote" hidden></p>
+      </div>
+      <div class="price-cta__actions">
+        <a href="tel:+359898559958" class="btn btn--accent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>+359 898 55 99 58</span></a>
+        <a href="mailto:kristan.apartments@gmail.com" class="btn btn--ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>kristan.apartments@gmail.com</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOD ============ -->
+<section class="section" id="food">
+  <div class="container">
+    <div class="section__head reveal">
+      <p class="eyebrow" data-i18n="food.eyebrow">Хапнете вкусно</p>
+      <h2 data-i18n="food.title">Меню</h2>
+    </div>
+    <div class="food">
+      <article class="food__card food__card--menu reveal">
+        <a class="menu-page" href="../img/menu-breakfast-bg.jpg" data-i18n-href="food.bImg" target="_blank" rel="noopener">
+          <img src="../img/menu-breakfast-bg.jpg" data-i18n-src="food.bImg" alt="Меню закуска — 4 €, сервира се до 10:00 ч." data-i18n-alt="alt.breakfast" width="1200" height="1700" loading="lazy" decoding="async">
+        </a>
+        <div class="sr-only">
+          <h3 data-i18n="food.bT">Закуска</h3>
+          <p data-i18n="food.bD">Сервира се до 10:00 ч. — 4 € за порция. Изберете една от:</p>
+          <ol>
+            <li data-i18n="food.b1">Пържени филийки със сладко</li>
+            <li data-i18n="food.b2">Палачинки с шоколад или сладко</li>
+            <li data-i18n="food.b3">Принцеси с кайма</li>
+            <li data-i18n="food.b4">Континентална закуска</li>
+            <li data-i18n="food.b5">Мекици със сладко</li>
+          </ol>
+        </div>
+      </article>
+      <article class="food__card reveal">
+        <div class="food__img ph ph--clay"><img src="../img/fastfood.jpg" alt="Бързо хранене и супермаркет на партера на сградата" data-i18n-alt="alt.fastfood" width="1200" height="750" loading="lazy" decoding="async" onerror="this.remove()"></div>
+        <div class="food__body">
+          <h3 data-i18n="food.fT">Бързо хранене в сградата</h3>
+          <p data-i18n="food.fD">На партерния етаж в същата сграда има заведение за бързо хранене и супермаркет — идеално за бърз обяд между плажа и почивката или за вечеря, без да вадите колата.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ECO TRAILS ============ -->
+<section class="section section--tint" id="trails">
+  <div class="container">
+    <div class="section__head reveal">
+      <p class="eyebrow" data-i18n="trail.eyebrow">Излезте сред природата</p>
+      <h2 data-i18n="trail.title">Еко пътеки</h2>
+      <p data-i18n="trail.lead">Зад Свети Влас и Елените Балканът се среща с морето. Мрежа от около 19 км маркирани еко пътеки — с информационни табла, беседки и чешми — започва точно над селото. Ето любимите ни разходки.</p>
+    </div>
+    <div class="trails">
+      <article class="trail reveal">
+        <div class="trail__map">
+          <iframe title="Panorama viewpoint above Sveti Vlas — map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=42.7174,27.7585&amp;z=15&amp;t=p&amp;output=embed"></iframe>
+        </div>
+        <div class="trail__body">
+          <span class="trail__num">01</span>
+          <h3 data-i18n="trail.t1">Панорамна площадка над Свети Влас</h3>
+          <ul class="trail__facts">
+            <li><span data-i18n="trail.k.dist">Дължина</span><b data-i18n="trail.t1.dist">3,4 км отиване и връщане</b></li>
+            <li><span data-i18n="trail.k.time">Време</span><b data-i18n="trail.t1.time">≈ 1 ч 30 мин</b></li>
+            <li><span data-i18n="trail.k.level">Трудност</span><b data-i18n="trail.t1.level">Средна (стръмно начало)</b></li>
+          </ul>
+          <p data-i18n="trail.t1.d">Най-кратката разходка с най-голяма награда: 1,7 км изкачване през гората до площадка с беседка и пейки и гледка към Несебър и Слънчев бряг.</p>
+          <ul class="trail__sights"><li data-i18n="trail.s.forest">Горска пътека</li><li data-i18n="trail.s.view">Гледка към Несебър и Слънчев бряг</li><li data-i18n="trail.s.shelter">Беседка с пейки</li></ul>
+          <a class="link-arrow" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kristan+Apartments+Elenite+Bulgaria&amp;destination=42.7174,27.7585&amp;travelmode=walking" data-i18n="trail.route">Маршрут от Кристан</a>
+        </div>
+      </article>
+
+      <article class="trail reveal">
+        <div class="trail__map">
+          <iframe title="“Lazuren Bryag” (Azure Coast) — map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=42.7174,27.7585&amp;z=14&amp;t=p&amp;output=embed"></iframe>
+        </div>
+        <div class="trail__body">
+          <span class="trail__num">02</span>
+          <h3 data-i18n="trail.t2">„Лазурен бряг“</h3>
+          <ul class="trail__facts">
+            <li><span data-i18n="trail.k.dist">Дължина</span><b data-i18n="trail.t2.dist">4,7 км</b></li>
+            <li><span data-i18n="trail.k.time">Време</span><b data-i18n="trail.t2.time">≈ 1 ч 30 мин</b></li>
+            <li><span data-i18n="trail.k.level">Трудност</span><b data-i18n="trail.mod">Средна</b></li>
+          </ul>
+          <p data-i18n="trail.t2.d">Част от мрежата еко пътеки на Свети Влас с широки гледки към залива и Черно море. Маркирана, с информационни табла по пътя.</p>
+          <ul class="trail__sights"><li data-i18n="trail.s.sea">Панорама към Черно море</li><li data-i18n="trail.s.marked">Маркирана пътека</li><li data-i18n="trail.s.flora">Защитени растения</li></ul>
+          <a class="link-arrow" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kristan+Apartments+Elenite+Bulgaria&amp;destination=42.7174,27.7585&amp;travelmode=walking" data-i18n="trail.route">Маршрут от Кристан</a>
+        </div>
+      </article>
+
+      <article class="trail reveal">
+        <div class="trail__map">
+          <iframe title="“Hilyadoletna Istoriya” (Thousand Years of History) — map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Sveti+Vlas,+Bulgaria&amp;z=14&amp;t=p&amp;output=embed"></iframe>
+        </div>
+        <div class="trail__body">
+          <span class="trail__num">03</span>
+          <h3 data-i18n="trail.t3">„Хилядолетна история“</h3>
+          <ul class="trail__facts">
+            <li><span data-i18n="trail.k.dist">Дължина</span><b data-i18n="trail.t3.dist">6 км</b></li>
+            <li><span data-i18n="trail.k.time">Време</span><b data-i18n="trail.t3.time">≈ 2 ч</b></li>
+            <li><span data-i18n="trail.k.level">Трудност</span><b data-i18n="trail.mod">Средна</b></li>
+          </ul>
+          <p data-i18n="trail.t3.d">Тръгва от Свети Влас и се изкачва в хълмовете покрай малки каменни параклиси с православни икони и гледки към Несебърския полуостров.</p>
+          <ul class="trail__sights"><li data-i18n="trail.s.chapels">Каменни параклиси</li><li data-i18n="trail.s.nessebar">Гледка към стария Несебър</li><li data-i18n="trail.s.fountains">Чешми и беседки</li></ul>
+          <a class="link-arrow" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kristan+Apartments+Elenite+Bulgaria&amp;destination=Sveti+Vlas,+Bulgaria&amp;travelmode=walking" data-i18n="trail.route">Маршрут от Кристан</a>
+        </div>
+      </article>
+
+      <article class="trail reveal">
+        <div class="trail__map">
+          <iframe title="“Velichestven Balkan”: Sveti Vlas – Elenite loop — map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=42.7174,27.7585&amp;z=13&amp;t=p&amp;output=embed"></iframe>
+        </div>
+        <div class="trail__body">
+          <span class="trail__num">04</span>
+          <h3 data-i18n="trail.t4">„Величествен Балкан“: Свети Влас – Елените</h3>
+          <ul class="trail__facts">
+            <li><span data-i18n="trail.k.dist">Дължина</span><b data-i18n="trail.t4.dist">12 км кръгов маршрут</b></li>
+            <li><span data-i18n="trail.k.time">Време</span><b data-i18n="trail.t4.time">≈ 3 ч 30 мин</b></li>
+            <li><span data-i18n="trail.k.level">Трудност</span><b data-i18n="trail.hard">Трудна</b></li>
+          </ul>
+          <p data-i18n="trail.t4.d">Голямата разходка: нагоре през гората до билото, по поляни с морски гледки и надолу до Елените — точно до апартаментите. Беседки за пикник почти на всеки километър.</p>
+          <ul class="trail__sights"><li data-i18n="trail.s.ridge">Било и поляни</li><li data-i18n="trail.s.view">Гледка към Несебър и Слънчев бряг</li><li data-i18n="trail.s.elenite">Завършва в Елените</li></ul>
+          <a class="link-arrow" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kristan+Apartments+Elenite+Bulgaria&amp;destination=42.7174,27.7585&amp;travelmode=walking" data-i18n="trail.route">Маршрут от Кристан</a>
+        </div>
+      </article>
+    </div>
+    <p class="trails__tip reveal" data-i18n="trail.tip">Съвет: обуйте удобни обувки, вземете вода и избягвайте обедните часове през лятото. Времената са приблизителни, за спокойно темпо.</p>
   </div>
 </section>
 
@@ -298,16 +417,16 @@
   <div class="container">
     <div class="section__head reveal">
       <p class="eyebrow eyebrow--light" data-i18n="gal.eyebrow">Разгледайте</p>
-      <h2 data-i18n="gal.title">Животът в Кристан</h2>
+      <h2 data-i18n="gal.title">Галерия</h2>
     </div>
     <!-- Photos live in /img; the full set for the lightbox is in /img/gallery (01–29.jpg). -->
     <div class="gallery reveal">
-      <button class="gallery__item g1 ph ph--sea" data-src="../img/gallery/05.jpg" aria-label="Open photo 1"><img src="../img/gallery-1.jpg" alt="Плаж Козлука, на няколко крачки от апартаментите" data-i18n-alt="Плаж Козлука, на няколко крачки от апартаментите" width="1020" height="768" loading="lazy" decoding="async"></button>
-      <button class="gallery__item g2 ph ph--sand" data-src="../img/gallery/16.jpg" aria-label="Open photo 2"><img src="../img/gallery-2.jpg" alt="Спалня с двойно легло" data-i18n-alt="Спалня с двойно легло" width="1020" height="768" loading="lazy" decoding="async"></button>
-      <button class="gallery__item g3 ph ph--clay" data-src="../img/gallery/07.jpg" aria-label="Open photo 3"><img src="../img/gallery-3.jpg" alt="Кухненски бокс и трапезна маса" data-i18n-alt="Кухненски бокс и трапезна маса" width="1020" height="768" loading="lazy" decoding="async"></button>
-      <button class="gallery__item g4 ph ph--olive" data-src="../img/gallery/24.jpg" aria-label="Open photo 4"><img src="../img/gallery-4.jpg" alt="Студио със спалня до балкона" data-i18n-alt="Студио със спалня до балкона" width="1020" height="768" loading="lazy" decoding="async"></button>
-      <button class="gallery__item g5 ph ph--sand" data-src="../img/gallery/02.jpg" aria-label="Open photo 5"><img src="../img/gallery-5.jpg" alt="Сградата на апартаменти Кристан с безплатен паркинг отпред" data-i18n-alt="Сградата на апартаменти Кристан с безплатен паркинг отпред" width="1020" height="768" loading="lazy" decoding="async"></button>
-      <button class="gallery__item g6 ph ph--sea" data-src="../img/gallery/12.jpg" aria-label="Open photo 6"><img src="../img/gallery-6.jpg" alt="Спалня с двойно легло и балкон" data-i18n-alt="Спалня с двойно легло и балкон" width="1020" height="768" loading="lazy" decoding="async"></button>
+      <button class="gallery__item g1 ph ph--sea" data-src="../img/gallery/05.jpg" aria-label="Open photo 1"><img src="../img/gallery/05.jpg" alt="Плаж Козлука, на 150 м от апартаментите" data-i18n-alt="alt.g1" width="1020" height="768" loading="lazy" decoding="async"></button>
+      <button class="gallery__item g2 ph ph--sand" data-src="../img/gallery/16.jpg" aria-label="Open photo 2"><img src="../img/gallery/16.jpg" alt="Спалня с двойно легло" data-i18n-alt="alt.g2" width="1020" height="768" loading="lazy" decoding="async"></button>
+      <button class="gallery__item g3 ph ph--clay" data-src="../img/gallery/07.jpg" aria-label="Open photo 3"><img src="../img/gallery/07.jpg" alt="Кухненски бокс и трапезна маса" data-i18n-alt="alt.g3" width="1020" height="768" loading="lazy" decoding="async"></button>
+      <button class="gallery__item g4 ph ph--olive" data-src="../img/gallery/24.jpg" aria-label="Open photo 4"><img src="../img/gallery/24.jpg" alt="Студио със спалня до терасата" data-i18n-alt="alt.g4" width="1020" height="768" loading="lazy" decoding="async"></button>
+      <button class="gallery__item g5 ph ph--sand" data-src="../img/gallery/02.jpg" aria-label="Open photo 5"><img src="../img/gallery/02.jpg" alt="Сградата на апартаменти Кристан с безплатен паркинг отпред" data-i18n-alt="alt.g5" width="1020" height="768" loading="lazy" decoding="async"></button>
+      <button class="gallery__item g6 ph ph--sea" data-src="../img/gallery/12.jpg" aria-label="Open photo 6"><img src="../img/gallery/12.jpg" alt="Спалня с двойно легло и тераса" data-i18n-alt="alt.g6" width="1020" height="768" loading="lazy" decoding="async"></button>
     </div>
     <div class="gallery__more reveal">
       <button type="button" class="btn btn--ghost-light" id="allPhotos" data-i18n="gal.all">Вижте всички 29 снимки</button>
@@ -323,7 +442,7 @@
       <h2 data-i18n="loc.title">Елените — спокойната страна на брега</h2>
       <p data-i18n="loc.p">Сгушено между зелени хълмове и морето, Елените е по-спокойно от оживените курорти, но близо до всички тях. Свети Влас, Слънчев бряг и старият Несебър са на кратко разстояние с кола.</p>
       <ul class="distances">
-        <li><span data-i18n="loc.d1">Плаж Козлука</span><b data-i18n="loc.d1v">на няколко крачки</b></li>
+        <li><span data-i18n="loc.d1">Плаж Козлука</span><b>150 m</b></li>
         <li><span data-i18n="loc.d2">Марина Диневи, Свети Влас</span><b>3.8 km</b></li>
         <li><span data-i18n="loc.d3">Аквапарк Action</span><b>9 km</b></li>
         <li><span data-i18n="loc.d4">Старият град на Несебър</span><b>~15 km</b></li>
@@ -354,26 +473,24 @@
       <div class="info__card"><span class="info__k" data-i18n="info.out">Напускане</span><span class="info__v" data-i18n="info.outv">до 12:00</span></div>
       <div class="info__card"><span class="info__k" data-i18n="info.kids">Деца</span><span class="info__v" data-i18n="info.kidsv">Добре дошли на всякаква възраст</span></div>
       <div class="info__card"><span class="info__k" data-i18n="info.pets">Домашни любимци</span><span class="info__v" data-i18n="info.petsv">Не се допускат</span></div>
-      <div class="info__card"><span class="info__k" data-i18n="info.pay">Плащане</span><span class="info__v" data-i18n="info.payv">Онлайн или в брой на място</span></div>
-      <div class="info__card"><span class="info__k" data-i18n="info.dep">Депозит</span><span class="info__v" data-i18n="info.depv">Не се изисква</span></div>
     </div>
 
     <div class="faq reveal">
+      <details>
+        <summary data-i18n="faq.q0">Как да резервирам?</summary>
+        <p data-i18n="faq.a0">Обадете ни се на +359 898 55 99 58 или ни пишете на kristan.apartments@gmail.com с датите и броя на гостите. Ще потвърдим свободните места и цената.</p>
+      </details>
       <details>
         <summary data-i18n="faq.q1">Наистина ли паркингът е безплатен?</summary>
         <p data-i18n="faq.a1">Да. Частният паркинг на място е безплатен за всички гости и не е нужно да запазвате място предварително.</p>
       </details>
       <details>
         <summary data-i18n="faq.q2">Колко е далеч плажът?</summary>
-        <p data-i18n="faq.a2">Плаж Козлука е само на няколко крачки от сградата — без кола и без пресичане на натоварени пътища.</p>
+        <p data-i18n="faq.a2">Плаж Козлука е само на 150 м от сградата — без нужда от кола.</p>
       </details>
       <details>
         <summary data-i18n="faq.q3">Можете ли да организирате трансфер от летището?</summary>
         <p data-i18n="faq.a3">Да, можем да организираме трансфер от летище Бургас срещу допълнително заплащане. Изпратете ни данните за полета си при резервация.</p>
-      </details>
-      <details>
-        <summary data-i18n="faq.q4">Има ли басейн?</summary>
-        <p data-i18n="faq.a4">Нямаме басейн — вместо това морето е точно пред нас, а аквапарк Action е на 15 минути с кола.</p>
       </details>
     </div>
   </div>
@@ -381,20 +498,20 @@
 
 <!-- ============ CTA / CONTACT ============ -->
 <section class="cta" id="contact">
-  <div class="cta__bg ph ph--sea"><img src="../img/cta.jpg" alt="Плаж Козлука в Елените" data-i18n-alt="Плаж Козлука в Елените" width="1020" height="768" loading="lazy" decoding="async"></div>
+  <div class="cta__bg ph ph--sea"><img src="../img/cta.jpg" alt="Плаж Козлука в Елените" data-i18n-alt="alt.cta" width="1020" height="768" loading="lazy" decoding="async"></div>
   <div class="cta__shade"></div>
   <div class="container cta__inner">
     <div class="cta__text reveal">
       <h2 data-i18n="cta.title">Готови за морски въздух?</h2>
-      <p data-i18n="cta.p">Резервирайте директно или се свържете с нас — с удоволствие ще ви помогнем да изберете правилния апартамент.</p>
+      <p data-i18n="cta.p">Свържете се с нас — с удоволствие ще ви помогнем да изберете правилния апартамент.</p>
       <ul class="contact">
-                <li><span data-i18n="cta.phone">Телефон</span><a href="tel:+359898559958">+359 898 55 99 58</a></li>
+        <li><span data-i18n="cta.phone">Телефон</span><a href="tel:+359898559958">+359 898 55 99 58</a></li>
         <li><span>E-mail</span><a href="mailto:kristan.apartments@gmail.com">kristan.apartments@gmail.com</a></li>
       </ul>
     </div>
     <div class="cta__actions reveal">
-      <a href="#book" class="btn btn--accent btn--lg" data-i18n="cta.book">Провери наличност</a>
-      <a href="https://www.booking.com/hotel/bg/kristan.bg.html" target="_blank" rel="noopener" class="btn btn--ghost-light btn--lg" data-i18n="cta.booking">Вижте в Booking.com</a>
+      <a href="tel:+359898559958" class="btn btn--accent btn--lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i18n="cta.call">Обадете се</span></a>
+      <a href="mailto:kristan.apartments@gmail.com" class="btn btn--ghost-light btn--lg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="cta.mail">Пишете ни</span></a>
     </div>
   </div>
 </section>
@@ -406,6 +523,8 @@
   <div class="container footer__inner">
     <img src="../img/logo-light.png" alt="Kristan Apartments" class="footer__logo">
     <p data-i18n="foot.addr">м-ст „Козлука“ №21, 8256 Елените, Несебър, България</p>
+    <p class="footer__contact"><a href="tel:+359898559958">+359 898 55 99 58</a> · <a href="mailto:kristan.apartments@gmail.com">kristan.apartments@gmail.com</a></p>
+    <a href="https://www.booking.com/hotel/bg/kristan.bg.html" target="_blank" rel="noopener" class="btn btn--ghost-light footer__booking" data-i18n="foot.booking">Към Booking.com</a>
     <p class="footer__small">© <span id="year">2026</span> Kristan Apartments</p>
   </div>
 </footer>
@@ -419,6 +538,6 @@
   <span class="lightbox__count"></span>
 </div>
 
-<script src="../script.js"></script>
+<script src="../script.js?v=20261126e"></script>
 </body>
 </html>
