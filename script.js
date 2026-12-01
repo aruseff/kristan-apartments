@@ -27,29 +27,56 @@
   const LANG = ["bg", "ru"].includes(document.documentElement.lang) ? document.documentElement.lang : "en";
   const ROOT = document.documentElement.dataset.root || "";
 
-  /* ---------- Prices (read from prices.txt) ---------- */
+  /* ---------- Google Sheet with prices and offers ----------
+     In Google Sheets: File → Share → Publish to web → choose the tab → CSV → Publish.
+     Paste the two links here. */
+  const SHEET = {
+    prices: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTcgC6zav1fvjyaeQoKTh0OL3kgSxym7tRsKR4Y1vm3UXflJCA-O2LV3RGaWg68B5KwMleLbAUA-2ny/pub?gid=1978864797&single=true&output=csv",   // the "Цени" tab
+    offers: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTcgC6zav1fvjyaeQoKTh0OL3kgSxym7tRsKR4Y1vm3UXflJCA-O2LV3RGaWg68B5KwMleLbAUA-2ny/pub?gid=1945388009&single=true&output=csv",   // the "Оферти" tab
+  };
+
+  // Minimal CSV parser (handles quotes, commas and line breaks inside cells)
+  function parseCSV(text) {
+    const rows = []; let row = [], cell = "", q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) {
+        if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+        else cell += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ",") { row.push(cell); cell = ""; }
+      else if (ch === "\n" || ch === "\r") {
+        if (ch === "\r" && text[i + 1] === "\n") i++;
+        row.push(cell); rows.push(row); row = []; cell = "";
+      } else cell += ch;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    return rows.map((r) => r.map((c) => c.trim())).filter((r) => r.some((c) => c !== ""));
+  }
+  const loadSheet = (url) => {
+    if (!url) return Promise.reject(new Error("no sheet link"));
+    return fetch(url, { cache: "no-cache" })
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then((t) => { if (/^\s*<(!doctype|html)/i.test(t)) throw new Error("not CSV"); return parseCSV(t); });
+  };
+
+  /* ---------- Prices (read from the Google Sheet) ---------- */
   const TXT = {
     en: {
       night: "/ night", onRequest: "On request", now: "now",
-      error: "Prices are not available right now — please call or e-mail us.",
-      empty: "Please call or e-mail us for prices.",
       months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     },
     ru: {
       night: "/ ночь", onRequest: "По запросу", now: "сейчас",
-      error: "Сейчас цены недоступны — пожалуйста, позвоните или напишите нам.",
-      empty: "Пожалуйста, позвоните или напишите нам, чтобы узнать цены.",
       months: ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"],
     },
     bg: {
       night: "/ нощувка", onRequest: "По запитване", now: "сега",
-      error: "В момента цените не могат да се заредят — моля, обадете се или ни пишете.",
-      empty: "Моля, обадете се или ни пишете за цени.",
       months: ["яну", "фев", "март", "апр", "май", "юни", "юли", "авг", "сеп", "окт", "ное", "дек"],
     },
   }[LANG];
 
-  // Which line in prices.txt belongs to which card
+  // Which sheet column belongs to which card
   const norm = (s) => s.toLowerCase().replace(/[\s\-–—_.]/g, "");
   function typeOf(name) {
     const n = norm(name);
@@ -68,33 +95,29 @@
     return d >= 1 && d <= 31 && mo >= 1 && mo <= 12 ? { d, m: mo } : null;
   }
 
-  function parsePrices(text) {
-    const out = { currency: "€", periods: [], note: { bg: "", en: "", ru: "" }, problems: [] };
-    let current = null;
-    text.split(/\r?\n/).forEach((raw, i) => {
-      const line = raw.trim();
-      if (!line || line.startsWith("#")) return;
-      const c = line.indexOf(":");
-      if (c < 0) { out.problems.push(`ред ${i + 1}: ${line}`); return; }
-      const key = line.slice(0, c).trim(), val = line.slice(c + 1).trim(), k = norm(key);
-      if (k === "валута" || k === "currency") { if (val) out.currency = val; return; }
-      if (k === "бележка") { out.note.bg = val; return; }
-      if (k === "note") { out.note.en = val; return; }
-      if (k === "примечание") { out.note.ru = val; return; }
-      if (k === "период" || k === "period") {
-        const parts = val.split(/\s*[-–—]\s*|\s+до\s+/);
-        const from = parseDay(parts[0] || ""), to = parseDay(parts[1] || "");
-        if (!from || !to) { out.problems.push(`ред ${i + 1}: ${line}`); current = null; return; }
-        current = { from, to, prices: {} };
-        out.periods.push(current);
-        return;
-      }
-      const type = typeOf(key);
-      if (!type || !current) { out.problems.push(`ред ${i + 1}: ${line}`); return; }
-      const num = val.replace(/\s/g, "").replace(",", ".").match(/\d+(\.\d+)?/);
-      current.prices[type] = num ? +num[0] : null; // null = on request
+  // Sheet "Цени": first row = headers (Период | Студио 2 | Студио 2+1 | …), then one row per period.
+  // A row starting with "Бележка" / "Note" / "Примечание" holds the note shown under the prices.
+  function parsePrices(rows) {
+    const out = { currency: "€", periods: [], note: { bg: "", en: "", ru: "" } };
+    if (!rows.length) return out;
+    const head = rows[0].map((h) => (norm(h) === "период" || norm(h) === "period" ? "period" : typeOf(h)));
+    const pCol = Math.max(0, head.indexOf("period"));
+    rows.slice(1).forEach((r) => {
+      const first = norm(r[0] || "");
+      if (first === "бележка") { out.note.bg = r.slice(1).join(" ").trim(); return; }
+      if (first === "note") { out.note.en = r.slice(1).join(" ").trim(); return; }
+      if (first === "примечание") { out.note.ru = r.slice(1).join(" ").trim(); return; }
+      const parts = (r[pCol] || "").split(/\s*[-–—]\s*|\s+до\s+/);
+      const from = parseDay(parts[0] || ""), to = parseDay(parts[1] || "");
+      if (!from || !to) return;
+      const p = { from, to, prices: {} };
+      head.forEach((type, i) => {
+        if (!type || type === "period") return;
+        const num = (r[i] || "").replace(/\s/g, "").replace(",", ".").match(/\d+(\.\d+)?/);
+        p.prices[type] = num ? +num[0] : null; // empty = on request
+      });
+      out.periods.push(p);
     });
-    if (out.problems.length) console.warn("prices.txt — неразпознати редове:\n" + out.problems.join("\n"));
     return out;
   }
 
@@ -115,7 +138,7 @@
     document.querySelectorAll(".price-list").forEach((box) => {
       const type = box.dataset.type;
       const rows = data.periods.filter((p) => type in p.prices);
-      if (!rows.length) { box.innerHTML = `<p class="price-list__msg">${TXT.empty}</p>`; return; }
+      if (!rows.length) { box.innerHTML = `<p class="price-list__msg price-list__req">${TXT.onRequest}</p>`; return; }
       box.innerHTML = `<div class="ptable" role="table" style="--n:${rows.length}">` + rows.map((p) => {
         const v = p.prices[type];
         const now = isNow(p);
@@ -132,15 +155,19 @@
     if (note && noteEl) { noteEl.textContent = note; noteEl.hidden = false; }
   }
 
-  fetch(`${ROOT}prices.txt`, { cache: "no-cache" })
-    .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
-    .then((text) => renderPrices(parsePrices(text)))
-    .catch((err) => {
-      console.warn("Could not load prices.txt", err);
-      document.querySelectorAll(".price-list").forEach((box) => { box.innerHTML = `<p class="price-list__msg">${TXT.error}</p>`; });
+  const showOnRequest = () =>
+    document.querySelectorAll(".price-list").forEach((box) => {
+      box.innerHTML = `<p class="price-list__msg price-list__req">${TXT.onRequest}</p>`;
     });
+  loadSheet(SHEET.prices)
+    .then((rows) => {
+      const data = parsePrices(rows);
+      if (!data.periods.length) return showOnRequest();
+      renderPrices(data);
+    })
+    .catch((err) => { console.warn("Prices sheet could not be read", err); showOnRequest(); });
 
-  /* ---------- Special offers (read from offers.txt) ---------- */
+  /* ---------- Special offers (read from the Google Sheet) ---------- */
   const OTX = {
     en: { pill: "Special offers", pillShort: "Offers", one: "Special offer", tag: "Offer", room: "Room", period: "Period", price: "Price", all: "All apartments", call: "Call to book" },
     ru: { pill: "Специальные предложения", pillShort: "Акции", one: "Специальное предложение", tag: "Акция", room: "Номер", period: "Период", price: "Цена", all: "Все апартаменты", call: "Позвонить для бронирования" },
@@ -148,8 +175,9 @@
   }[LANG];
   const PHONE = "+359898559958";
 
-  function parseOffers(text) {
-    const list = []; let cur = null, last = null;
+  // Sheet "Оферти": first row = headers (Оферта | Стая | Период | Цена | Описание), one offer per row
+  function parseOffers(rows) {
+    if (!rows.length) return [];
     const KEYS = {
       title: ["оферта", "заглавие", "offer", "title", "предложение", "акция"],
       room: ["стая", "стаи", "апартамент", "room", "номер"],
@@ -157,23 +185,15 @@
       price: ["цена", "price"],
       desc: ["описание", "бележка", "текст", "description", "note", "примечание"],
     };
-    const keyOf = (k) => Object.keys(KEYS).find((f) => KEYS[f].includes(k));
-    text.split(/\r?\n/).forEach((raw) => {
-      const line = raw.trim();
-      if (!line || line.startsWith("#")) return;
-      const c = line.indexOf(":");
-      const field = c > 0 ? keyOf(norm(line.slice(0, c))) : null;
-      if (field) {
-        const val = line.slice(c + 1).trim();
-        if (field === "title" || !cur) { cur = { title: "", room: "", period: "", price: "", desc: "" }; list.push(cur); }
-        cur[field] = cur[field] ? cur[field] + " " + val : val;
-        last = field;
-      } else if (cur) {
-        // a line without a known label continues the previous field (usually the description)
-        const f = last || "desc"; cur[f] = cur[f] ? cur[f] + " " + line : line;
-      }
-    });
-    return list.filter((o) => o.title || o.price || o.desc).filter((o) => !isExpired(o.period));
+    const head = rows[0].map((h) => Object.keys(KEYS).find((f) => KEYS[f].includes(norm(h))) || null);
+    return rows.slice(1)
+      .map((r) => {
+        const o = { title: "", room: "", period: "", price: "", desc: "" };
+        head.forEach((f, i) => { if (f && r[i]) o[f] = r[i]; });
+        return o;
+      })
+      .filter((o) => o.title || o.price || o.desc)
+      .filter((o) => !isExpired(o.period));
   }
 
   // Hide an offer once its period has ended — only when the end date includes a year (e.g. 20.06.2027)
@@ -271,10 +291,10 @@
     });
   }
 
-  fetch(`${ROOT}offers.txt`, { cache: "no-cache" })
-    .then((r) => (r.ok ? r.text() : ""))
-    .then((text) => renderOffers(parseOffers(text)))
-    .catch(() => {});
+  // If the sheet can't be read, simply show no offers
+  loadSheet(SHEET.offers)
+    .then((rows) => renderOffers(parseOffers(rows)))
+    .catch((err) => console.warn("Offers sheet could not be read", err));
 
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver(
